@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "Three-Way Match Engine",
+    "description": "API collection for PO, GRN, Invoice three-way matching engine.\n\nBase URL: http://localhost:3000\n\nUpload the provided sample PDFs to test the full flow.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "poNumber", "value": "CI4PO05788" },
+    { "key": "documentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health",
+        "description": "Verify the server is running"
+      }
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "Upload PO",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/documents/upload",
+            "description": "Upload a Purchase Order PDF. Gemini parses it and match is triggered.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "PO (1).pdf", "description": "The PO PDF file" },
+                { "key": "documentType", "value": "po", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload GRN",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/documents/upload",
+            "description": "Upload a Goods Receipt Note PDF.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "GRN (1).pdf" },
+                { "key": "documentType", "value": "grn", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Invoice",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/documents/upload",
+            "description": "Upload a Tax Invoice PDF.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "Invoice (1).pdf" },
+                { "key": "documentType", "value": "invoice", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Invoice FIRST (out-of-order test)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/documents/upload",
+            "description": "Test out-of-order upload: upload Invoice before PO/GRN exist. Should return status=insufficient_documents.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "Invoice (1).pdf" },
+                { "key": "documentType", "value": "invoice", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Document by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/documents/{{documentId}}",
+            "description": "Fetch a parsed document by its MongoDB _id"
+          }
+        },
+        {
+          "name": "List All Documents",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/documents",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents"]
+            }
+          }
+        },
+        {
+          "name": "List Documents by PO Number",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/documents?poNumber={{poNumber}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents"],
+              "query": [{ "key": "poNumber", "value": "{{poNumber}}" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Match",
+      "item": [
+        {
+          "name": "Get Match Result",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/match/{{poNumber}}",
+            "description": "Returns the current three-way match status for the given PO number."
+          }
+        },
+        {
+          "name": "List All Match Results",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/match",
+            "description": "Summary of all match results across all PO numbers"
+          }
+        },
+        {
+          "name": "Filter by Status - Mismatches",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/match?status=mismatch",
+              "host": ["{{baseUrl}}"],
+              "path": ["match"],
+              "query": [{ "key": "status", "value": "mismatch" }]
+            }
+          }
+        },
+        {
+          "name": "Force Recompute Match",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/match/{{poNumber}}/recompute",
+            "description": "Manually trigger re-matching. Useful after corrections."
+          }
+        }
+      ]
+    }
+  ]
+}

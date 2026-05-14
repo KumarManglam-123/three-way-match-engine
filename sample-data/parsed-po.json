@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "message": "PO document uploaded and parsed successfully",
+  "document": {
+    "id": "6a056c1a54695b07586da472",
+    "documentType": "po",
+    "poNumber": "CI4PO05788",
+    "fileName": "PO (1).pdf",
+    "uploadedAt": "2026-05-14T06:30:50.126Z",
+    "itemCount": 9,
+    "poDate": "2026-03-17T00:00:00.000Z"
+  },
+  "matchResult": {
+    "status": "insufficient_documents",
+    "reasons": ["Missing documents: GRN, Invoice"],
+    "summary": {
+      "totalPoItems": 9,
+      "totalGrnItems": 0,
+      "totalInvoiceItems": 0,
+      "matchedItems": 0,
+      "mismatchedItems": 0
+    }
+  }
+}

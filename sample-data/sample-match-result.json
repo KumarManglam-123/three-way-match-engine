@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "poNumber": "CI4PO05788",
+  "status": "mismatch",
+  "reasons": ["invoice_date_after_po_date", "item_missing_in_po"],
+  "summary": {
+    "totalPoItems": 9,
+    "totalGrnItems": 10,
+    "totalInvoiceItems": 9,
+    "matchedItems": 3,
+    "mismatchedItems": 16
+  },
+  "lastUpdated": "2026-05-14T06:33:09.000Z"
+}
