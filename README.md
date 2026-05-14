@@ -451,4 +451,4 @@ See [`sample-data/`](./sample-data/) for:
 
 Built with care for the Finifi Backend & AI Developer Intern assignment.
 
-For questions: chiradeep@finifi.io / arjun@finifi.io
+GitHub: [KumarManglam-123](https://github.com/KumarManglam-123)
